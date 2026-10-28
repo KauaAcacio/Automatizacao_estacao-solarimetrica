@@ -5,7 +5,7 @@
 # ====== Part 1: Importing Libraries =======
 
 # Libraries
-from file import File
+from fileManipulation.file import File
 from pathlib import Path
 
 # ========== Part 2: Main Program ==========
