@@ -4,34 +4,24 @@
 
 # ====== Part 1: Importing Libraries =======
 
-#from fileOpenning.nameFile import 
-
+# Libraries
+from file import File
+from pathlib import Path
 
 # ========== Part 2: Main Program ==========
 
 # Input Of Important Variables
-SIMULATED_STATION_FILE_NAME = "/Users/kauad/OneDrive/Documentos/Universidade Federal de Minas Gerais/CEMTEC/Automatizacao_estacao_solarimetrica/simulation/simulatedData.txt"
+PROGRAM_FOLDER = Path(__file__).resolve().parent
 
-# Number Of Checks
-while True:
-    try:
-        NUMBER_OF_CHECKS = int(input("Enter the number of program checks: "))
-        break
-    except:
-        continue
+COMPACT_STATION_FILE_PATH = PROGRAM_FOLDER.parent / "simulation" / "simulatedData.txt"
 
-# Waiting Time
-while True:
-    try:
-        WAITING_TIME = int(input("Enter the waiting time: "))
-        break
-    except:
-        continue
+# File Opening
+compact_station_archive = File(COMPACT_STATION_FILE_PATH)
 
-# Start Checks
-for specific_verification_number in range(NUMBER_OF_CHECKS):
+compact_station_archive.open_file()
 
-    # File Opening
-    open_file(SIMULATED_STATION_FILE_NAME)
+line = compact_station_archive.read_line()
 
-# PROCURAR SABER SE É POSSÍVEL EU USAR UMA FUNÇÃO DESSE JEITO PARA ABRIR UM ARQUIVO
+print(line)
+
+compact_station_archive.close_file()
