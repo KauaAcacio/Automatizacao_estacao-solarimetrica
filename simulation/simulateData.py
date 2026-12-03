@@ -68,7 +68,7 @@ for i in range(quantidade_lacos):
     #Timestamp
     data_e_hora = str((datetime.now()).replace(microsecond=0))
     
-    #Record20
+    #Record
     record = ultimo_record + 1
     ultimo_record = record
     records_lista.append(record)
