@@ -5,22 +5,26 @@
 # ====== Part 1: Importing Libraries =======
 
 # Libraries
-from file import File
-from newData import NewData
-from pathlib import Path
-
 import sys
 from pathlib import Path
 
-sys.path.append(str(Path(__file__).resolve().parent.parent))
+path_to_folder_file = Path(__file__).resolve().parent.parent / "file"
+sys.path.append(str(path_to_folder_file))
+from EC_file import File
 
-from imports.returnViews import ReturnViews
+path_to_folder_data = Path(__file__).resolve().parent.parent / "data"
+sys.path.append(str(path_to_folder_data))
+from EC_newData import NewData
+
+path_to_folder_output = Path(__file__).resolve().parent.parent / "output"
+sys.path.append(str(path_to_folder_output))
+from EC_returnViews import ReturnViews
 
 # ========== Part 2: Main Program ==========
 
 # Input Of Important Variables
 PROGRAM_FOLDER = Path(__file__).resolve().parent
-COMPACT_STATION_FILE_PATH = PROGRAM_FOLDER.parent / "simulation" / "simulatedData.txt"
+COMPACT_STATION_FILE_PATH = PROGRAM_FOLDER.parent / "archive" / "estacao-compacta.txt"
 
 # File opening
 compact_station_archive = File(COMPACT_STATION_FILE_PATH)
