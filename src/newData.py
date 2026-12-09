@@ -1,5 +1,6 @@
 import pandas as pd
 from file import File
+import time
 
 # Function Used
 
@@ -16,6 +17,13 @@ def is_this_line_a_header(line_list):
     first_element = line_list[0]
 
     if first_element in checker:
+        return True
+    else: 
+        return False
+
+def is_the_first_line_newline(line):
+
+    if line == "\n":
         return True
     else: 
         return False
@@ -45,6 +53,9 @@ class NewData:
 
             # Verification
             if is_this_line_a_header(line_list):
+                continue
+
+            if is_the_first_line_newline(line):
                 continue
 
             if is_end_of_the_file(line):

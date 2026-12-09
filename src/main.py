@@ -34,7 +34,7 @@ data.process_new_data()
 
 # Output of information
 output = ReturnViews(data)
-output.feedback_on_completion_of_process()
+output.return_feedback()
 
 # Closing file
 compact_station_archive.store_current_position()
