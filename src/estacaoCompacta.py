@@ -8,9 +8,9 @@
 import sys
 from pathlib import Path
 
-path_to_folder_file = Path(__file__).resolve().parent.parent / "file"
+path_to_folder_file = Path(__file__).resolve().parent.parent / "imports"
 sys.path.append(str(path_to_folder_file))
-from EC_file import File
+from file import File
 
 path_to_folder_data = Path(__file__).resolve().parent.parent / "data"
 sys.path.append(str(path_to_folder_data))
@@ -27,7 +27,7 @@ PROGRAM_FOLDER = Path(__file__).resolve().parent
 COMPACT_STATION_FILE_PATH = PROGRAM_FOLDER.parent / "archive" / "estacao-compacta.txt"
 
 # File opening
-compact_station_archive = File(COMPACT_STATION_FILE_PATH)
+compact_station_archive = File(COMPACT_STATION_FILE_PATH, "EC")
 
 compact_station_archive.open_file()
 compact_station_archive.move_to_last_position()

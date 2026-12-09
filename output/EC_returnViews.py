@@ -22,7 +22,7 @@ class ReturnViews:
                 f"{separador}\n\n"
                 "Não há dados novos para serem processados.\n\n"
                 "Total de registros processados: 0\n"
-                f"{separador}"
+                f"{separador}" + "\n"
             ) 
 
             return None
@@ -37,7 +37,7 @@ class ReturnViews:
             f"Total de registros processados: {total_registros}\n\n"
             "Registros processados:\n"
             f"{numeros_recordacao}\n\n"
-            f"{separador}"
+            f"{separador}" + "\n"
         )
 
         return None

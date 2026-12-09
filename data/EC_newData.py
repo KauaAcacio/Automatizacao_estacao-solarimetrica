@@ -1,5 +1,5 @@
 import pandas as pd
-from EC_file import File
+from file import File
 import time
 
 # Function Used
