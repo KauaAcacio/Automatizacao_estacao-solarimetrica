@@ -1,0 +1,9 @@
+{
+    "python.analysis.extraPaths": [
+        "./imports",
+        "./history",
+        "./data",
+        "./output",
+        "./simulation/estacao-solarimetrica"
+    ]
+}
