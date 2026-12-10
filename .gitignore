@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 
 test
+
+# Dados da estação solarimétrica
+archive/*.txt
