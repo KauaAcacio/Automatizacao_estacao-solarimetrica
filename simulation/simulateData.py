@@ -9,20 +9,10 @@ from estacaoCompactaSimulation import estacao_compacta
 from piranometroSimulation import piranometro
 
 # Total Seconds
-while True:
-    try:
-        total_seconds = int(input("Digite a quantidade de segundos que o programa funcionará (s): "))
-        break
-    except:
-        continue
+total_seconds = int(sys.argv[1])
 
 # Time Interval
-while True:
-    try:   
-        time_interval = int(input("Digite a quantidade de segundos de espera para cada repetição (s): "))
-        break
-    except:
-        continue
+time_interval = int(sys.argv[2])
 
 number_of_loops = round(total_seconds/time_interval)
 
