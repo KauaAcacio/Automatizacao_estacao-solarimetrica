@@ -27,4 +27,7 @@ class MenuView:
     def startSimulation():
         print("\n" + "-" * 48)
         print("\nSimulação Iniciada!")
+
+    def simulationInProgress():
+        print("Ainda existe uma simulação em andamento!\n")
         

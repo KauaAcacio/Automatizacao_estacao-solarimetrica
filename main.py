@@ -3,6 +3,7 @@
 # ==========================================
 
 # Libraries
+import time
 import subprocess
 import sys
 from pathlib import Path
@@ -13,11 +14,12 @@ from service.dataInput import DataInput
 project_path = Path(__file__).resolve().parent
 simulation_path = project_path / "simulation" / "simulateData.py"
 
+simulation_process = None
+
 
 # Main Program
 
 while True:
-    simulation_process = None
 
     MenuView.showMenu()
 
@@ -34,10 +36,10 @@ while True:
 
             MenuView.simulation()
 
-            total_seconds = DataInput.numberTimeSimulation()
-            time_interval = DataInput.numberIntervalSimulation()
-
             if simulation_process is None or simulation_process.poll() is not None:
+                total_seconds = DataInput.numberTimeSimulation()
+                time_interval = DataInput.numberIntervalSimulation()
+
                 simulation_process = subprocess.Popen(
                     [sys.executable, 
                      str(simulation_path),
@@ -48,7 +50,11 @@ while True:
 
                 MenuView.startSimulation()
 
+            else:
+                MenuView.simulationInProgress()
 
         case 2:
             print("EXTRAINDO OS DADOS...")
+
+    time.sleep(3)
             
