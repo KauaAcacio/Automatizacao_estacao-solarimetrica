@@ -34,9 +34,8 @@ while True:
             if not DataInput.confirmation():
                 continue
 
-            MenuView.simulation()
-
             if simulation_process is None or simulation_process.poll() is not None:
+                MenuView.simulation()
                 total_seconds = DataInput.numberTimeSimulation()
                 time_interval = DataInput.numberIntervalSimulation()
 
@@ -56,5 +55,5 @@ while True:
         case 2:
             print("EXTRAINDO OS DADOS...")
 
-    time.sleep(3)
+    time.sleep(2)
             
