@@ -20,7 +20,6 @@ collect_path = project_path / "src" / "collectData.py"
 
 simulation_process = None
 
-
 # Main Program
 
 while True:
@@ -72,7 +71,4 @@ while True:
                 cwd=collect_path.parent
             )
 
-
-            
     time.sleep(2)
-            
