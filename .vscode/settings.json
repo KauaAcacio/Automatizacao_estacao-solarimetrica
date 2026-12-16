@@ -4,6 +4,8 @@
         "./history",
         "./data",
         "./output",
-        "./simulation/estacao-solarimetrica"
+        "./simulation/estacao-solarimetrica",
+        "./service",
+        "./src/estacao-solarimetrica"
     ]
 }

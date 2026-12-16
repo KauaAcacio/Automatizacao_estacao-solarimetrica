@@ -9,10 +9,14 @@ import sys
 from pathlib import Path
 
 from output.menuView import MenuView
+from output.simulationView import SimulationView
 from service.dataInput import DataInput
+from output.collectView import CollectView
 
 project_path = Path(__file__).resolve().parent
+
 simulation_path = project_path / "simulation" / "simulateData.py"
+collect_path = project_path / "src" / "collectData.py"
 
 simulation_process = None
 
@@ -35,9 +39,11 @@ while True:
                 continue
 
             if simulation_process is None or simulation_process.poll() is not None:
-                MenuView.simulation()
+                SimulationView.simulationConfig()
                 total_seconds = DataInput.numberTimeSimulation()
                 time_interval = DataInput.numberIntervalSimulation()
+
+                SimulationView.startSimulation()
 
                 simulation_process = subprocess.Popen(
                     [sys.executable, 
@@ -47,13 +53,26 @@ while True:
                     cwd=simulation_path.parent
                 )
 
-                MenuView.startSimulation()
-
             else:
-                MenuView.simulationInProgress()
+                SimulationView.simulationInProgress()
 
         case 2:
-            print("EXTRAINDO OS DADOS...")
+            CollectView.showMenuCollect()
+            choice_collect = DataInput.numberInputCollect()
 
+            if choice_collect == 0:
+                continue
+
+            CollectView.collectionStart()
+
+            collection_process = subprocess.Popen(
+                [sys.executable,
+                 str(collect_path),
+                 str(choice_collect)],
+                cwd=collect_path.parent
+            )
+
+
+            
     time.sleep(2)
             

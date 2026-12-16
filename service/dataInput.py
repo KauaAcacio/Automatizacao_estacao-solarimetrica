@@ -37,6 +37,21 @@ class DataInput:
                 print("Insira uma opção válida\n")
                 continue
 
+    def numberInputCollect():
+        list_choice = ["", "0", "1", "2", "3"]
+
+        while True:
+            try:
+                ask_choice = str(input("Escolha uma opção (ENTER = coletar os dados de todos os equipamentos): "))
+                if ask_choice in list_choice:
+                    return ask_choice
+                else:
+                    print("Insira uma opção válida\n")
+                    continue
+            except:
+                print("Insira uma opção válida\n")
+                continue
+
     def numberTimeSimulation():
         while True:
             try:

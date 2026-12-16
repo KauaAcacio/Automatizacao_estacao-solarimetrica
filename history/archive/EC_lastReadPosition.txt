@@ -1,2 +1,2 @@
 ESTAÇÃO COMPACTA
-Última posição lida em bytes: 14648
+Última posição lida em bytes: 20792

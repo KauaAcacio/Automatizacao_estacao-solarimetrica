@@ -20,15 +20,4 @@ class MenuView:
         MenuView.header()
         MenuView.menu()
 
-    def simulation():
-        print("\n" + "-" * 48)
-        print("\nCONFIGURAÇÃO DA SIMULAÇÃO\n")
-
-    def startSimulation():
-        print("\n" + "-" * 48)
-        print("\nSimulação Iniciada!")
-
-    def simulationInProgress():
-        print("\n" + "-" * 48)
-        print("\nExiste uma simulação em andamento!")
         
